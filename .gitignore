@@ -1,0 +1,11 @@
+# Generated figures, tables and animations; scripts create this directory.
+/output/
+
+# Julia coverage, allocation reports and local preferences.
+*.jl.cov
+*.jl.mem
+*.pidfile
+LocalPreferences.toml
+
+# macOS
+.DS_Store
