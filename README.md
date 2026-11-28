@@ -1,4 +1,4 @@
-# PDMPsBoundry
+# PDMPsBoundary
 
 Julia implementation of *Piecewise deterministic Monte Carlo with boundary conditions*
 by J. Bierkens, S. Grazzi, G. Roberts and M. Schauer (arXiv:2303.08023).
