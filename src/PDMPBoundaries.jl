@@ -13,8 +13,6 @@ Code for the numerical experiments of the paper
 * Hard-sphere models (Section 3.2): Bouncy Particle Sampler with and without teleportation,
   and with a speed-up function for which every valid teleportation is accepted,
   see [`HardSpheres`](@ref), [`bps_hard_spheres`](@ref), [`speedup_weights`](@ref).
-* Piecewise-constant speed-up function (Appendix D): Zig-Zag sampler for a density with a
-  discontinuity along a sphere, see [`SoftBall`](@ref), [`zigzag_softball`](@ref).
 """
 module PDMPBoundaries
 
@@ -39,9 +37,6 @@ include("zigzag_sinr.jl")
 # hard-sphere models
 include("hard_spheres.jl")
 
-# piecewise-constant speed-up function (Appendix D)
-include("speedup.jl")
-
 export poisson_time, randnormal, randsign, randexp_inv
 export FactTrace, segments, coordinate_path, joint_path, discretize, time_average, time_above, time_at
 export Schedule, simulate, ZigZagState, SPDMP
@@ -50,6 +45,5 @@ export SINR, SINRData, infectivity, forward_simulation, status_at_T, logdensity
 export SINRState, zigzag_sinr, sinr_initial_state, check_state
 export HardSpheres, PDMPTrace, bps_hard_spheres, teleport, potential, isadmissible, event_times, next_collision, functional_path
 export speedup_weights, logspeedup, clock_time, clock_advance
-export SoftBall, softball_sample, softball_expectations, zigzag_softball
 
 end

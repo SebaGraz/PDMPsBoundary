@@ -37,7 +37,6 @@ and run the scripts from the root of the repository:
 | 4, 8 (teleportation rules) | `julia scripts/fig4_fig8_teleportation_rules.jl` | `succ_teleport.png`, `unsucc_teleport2.png`, `teleport_v1.png`, `teleport_v2.png`, `teleport_v3.png` | 10 s |
 | 5, 6 (hard spheres) | `julia scripts/fig5_fig6_hard_spheres.jl` | `initial_configuration.png`, `bps_traces.png` (and the single panels `bps_1.png`, `bps_2.png`, `bps_2_jumps.png`) | 15 s |
 | 7, Table 1 (hard spheres: comparison of three samplers) | `julia --threads=auto scripts/fig7_hard_spheres_benchmark.jl` | `hard_spheres_acf.png`, `hard_spheres_ess.tex` | 7 min on 8 cores |
-| 9, Table 2 (speed-up function, Appendix D) | `julia scripts/fig9_speedup.jl` | `speedup.png`, `speedup_table.tex` | 80 s |
 | animations of the hard spheres | `julia scripts/hard_spheres_animation.jl [tmax]` | `hard-sphere-standard-bps.mp4`, `hard-sphere-bps-teleport.mp4` | 30 s |
 
 Figure 6 is `bps_traces.png`, with three panels: the standard BPS, the BPS with teleportation
@@ -91,13 +90,6 @@ top of each script.
   events. For `σ² = 1/2` the standard BPS almost never changes the arrangement of the spheres and its
   effective sample size is not estimated.
 
-* **Piecewise-constant speed-up function** (Appendix D). Zig-Zag sampler in dimension 2 for the density
-  proportional to `exp(−‖x‖²/2 − c·1(‖x‖ > r))`, with speed-up function `s = 1` in the disc of radius `r`
-  and `s = s₂` outside, for `s₂ ∈ {1, e^{c/2}, e^c}`; with `s₂ = e^c` the process is never reflected at
-  the circle. For `r ∈ {1, 2}` and `e^{−c} ∈ {0.5, 0.1, 0.01}` the samplers are compared through the
-  variance of the estimators of `μ(‖x‖ > r)` and `E‖x‖²` over 2000 runs of 50 000 events started from
-  the target (Table 2); Figure 9 shows two trajectories and the running estimates for `r = 1`, `e^{−c} = 0.1`.
-
 The figures of the first submission use different realisations of the first three experiments:
 the original scripts and seeds are lost. The reconstructed settings are documented above,
 including `Γ = SS'`, `c = log 2`, `γ = 0.1`, `δ2 = 0.5` and the velocity rule at a teleportation.
@@ -111,8 +103,7 @@ julia --project=. test/runtests.jl      # about one minute
 Each sampler is compared with expectations under its target measure computed independently:
 numerical integration and a Gibbs sampler for the illustrative example, numerical integration and an
 independence Metropolis sampler for the SIR model, rejection sampling for the hard spheres (standard
-BPS, every teleportation rule, and several speed-up functions), exact values for the Zig-Zag sampler
-with speed-up function.
+BPS, every teleportation rule, and several speed-up functions).
 
 ## Origin of the code
 
@@ -130,5 +121,4 @@ licence), commit `514a8d7` of April 2022, which predates the paper:
 * `src/hard_spheres.jl`: written from the description in the paper (the branch only contains an early
   Zig-Zag prototype, `research/discontinuities/balls/`), and checked against the published animations
   in [SebaGraz/hard-sphere-model](https://github.com/SebaGraz/hard-sphere-model); the speed-up function
-  was added for the revision of November 2026;
-* `src/speedup.jl`: written for the revision of November 2026 (new example of Appendix D).
+  was added for the revision of November 2026.
